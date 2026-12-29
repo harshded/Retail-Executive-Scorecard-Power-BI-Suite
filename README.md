@@ -10,6 +10,20 @@ A three-page Power BI reporting suite for exploring retail performance across **
 
 ---
 
+## Executive Impact & Contribution Highlights
+
+- **Built** a 3-page Executive Retail Scorecard in Power BI backed by a star-schema data model and custom DAX measures (`YoY %`, `Gross Margin %`, `Category Contribution`, `Top-N Ranking`) to surface revenue concentration and margin leakage.
+- **Translated** static `.pbix` reporting into an interactive **Streamlit Executive Scorecard** (`streamlit_app.py`) with dynamic regional/category filtering so stakeholders can stress-test sales mix and profitability live.
+- **Visualized** management KPIs, category performance, product mix, and schema architecture directly in the repository for instant recruiter review.
+
+### Dashboard & Data Model Screenshots
+![Management Scorecard](assets/Management%20Scorecard.png)
+![Category Performance](assets/Category%20Performance.png)
+![Product Performance](assets/Product%20Performance.png)
+![Data Model Schema](assets/Data%20Model%20Schema.png)
+
+---
+
 ## Interactive Demo (Streamlit Community Cloud)
  [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
 
