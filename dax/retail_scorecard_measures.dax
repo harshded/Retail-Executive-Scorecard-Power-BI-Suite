@@ -1,0 +1,33 @@
+// =====================================================================
+// Retail Executive Scorecard — Core & Dynamic DAX Measures
+// Dedicated Measure Table: _Key Measures
+// Disconnected Parameter Table: 'Metric Selection' (Revenue, Profit,
+//                               Profit(%), Units sold, Total Cost)
+// =====================================================================
+
+Revenue =
+SUM ( ITEM_CCTR_MNTH_SLS[Revenue] )
+
+Profit =
+SUM ( ITEM_CCTR_MNTH_SLS[Profit] )
+
+Total Cost =
+[Revenue] - [Profit]
+
+Profit(%) =
+DIVIDE ( [Profit], [Revenue], 0 )
+
+Units sold =
+SUM ( ITEM_CCTR_MNTH_SLS[Units sold] )
+
+// Dynamic Metric Switcher driving the 6 stacked area visuals on Page 2
+Selected Metric =
+SWITCH (
+    SELECTEDVALUE ( 'Metric Selection'[Metric], "Revenue" ),
+    "Revenue",    [Revenue],
+    "Profit",     [Profit],
+    "Profit(%)",  [Profit(%)],
+    "Units sold", [Units sold],
+    "Total Cost", [Total Cost],
+    [Revenue]
+)

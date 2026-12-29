@@ -1,0 +1,18 @@
+# Large Power BI binary files (publish .pbit template + PDF/PNG screenshots instead)
+*.pbix
+
+# Raw data exports & Excel workbooks
+*.xlsx
+*.xls
+*.csv
+*.parquet
+
+# Secrets & local files
+*.pem
+*.key
+.env
+.env.*
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
