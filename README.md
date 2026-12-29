@@ -119,10 +119,11 @@ These are report-view examples, not claims of causal impact or realized business
 ---
 
 ## Interactive Demo (Streamlit Community Cloud)
+ [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
 
 Because **Power BI Publish-to-Web is disabled on the university student tenant** (and raw `.pbix` / warehouse data files are excluded via `.gitignore`), this repository includes an interactive Streamlit replica (`streamlit_app.py`) backed by an in-memory 2010–2012 star-schema dataset so reviewers can test all slicers, DAX `_Key Measures` (`Selected Metric`), and the `Monthly` / `Quarterly` bookmark toggle directly in the browser.
 
-- **Live demo:** [Launch Retail Executive Scorecard (Streamlit Community Cloud)](https://harshded-retail-executive-scorecard.streamlit.app)
+- **Live demo:** [Launch Retail Executive Scorecard (Streamlit Community Cloud)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
 - **Run locally:**
 
 ```bash
