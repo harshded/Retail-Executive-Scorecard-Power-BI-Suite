@@ -8,6 +8,25 @@ A three-page Power BI reporting suite for exploring retail performance across **
 
 ---
 
+---
+
+## Interactive Demo (Streamlit Community Cloud)
+ [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
+
+Because **Power BI Publish-to-Web is disabled on the university student tenant** (and raw `.pbix` / warehouse data files are excluded via `.gitignore`), this repository includes an interactive Streamlit replica (`streamlit_app.py`) backed by an in-memory 2010–2012 star-schema dataset so reviewers can test all slicers, DAX `_Key Measures` (`Selected Metric`), and the `Monthly` / `Quarterly` bookmark toggle directly in the browser.
+
+- **Live demo:** [Launch Retail Executive Scorecard (Streamlit Community Cloud)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
+- **Run locally:**
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+*Data note:* The `Electronics` / `South` slice is calibrated to match the verified Power BI report snapshot above; all other slices across 2010–2012 are synthetic demo records structured identically to `ITEM_CCTR_MNTH_SLS` and its 8 lookup dimensions.
+
+---
+
 ## Dashboard at a glance
 
 | Report page | What it answers | Main interactions |
@@ -116,22 +135,6 @@ In this view, Cameras and Video Equipment contribute **21.04%** and **20.94%** o
 
 These are report-view examples, not claims of causal impact or realized business outcomes.
 
----
-
-## Interactive Demo (Streamlit Community Cloud)
- [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
-
-Because **Power BI Publish-to-Web is disabled on the university student tenant** (and raw `.pbix` / warehouse data files are excluded via `.gitignore`), this repository includes an interactive Streamlit replica (`streamlit_app.py`) backed by an in-memory 2010–2012 star-schema dataset so reviewers can test all slicers, DAX `_Key Measures` (`Selected Metric`), and the `Monthly` / `Quarterly` bookmark toggle directly in the browser.
-
-- **Live demo:** [Launch Retail Executive Scorecard (Streamlit Community Cloud)](https://retail-executive-scorecard-power-bi-suite.streamlit.app/)
-- **Run locally:**
-
-```bash
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
-*Data note:* The `Electronics` / `South` slice is calibrated to match the verified Power BI report snapshot above; all other slices across 2010–2012 are synthetic demo records structured identically to `ITEM_CCTR_MNTH_SLS` and its 8 lookup dimensions.
 
 ---
 
