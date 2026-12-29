@@ -118,6 +118,22 @@ These are report-view examples, not claims of causal impact or realized business
 
 ---
 
+## Interactive Demo (Streamlit Community Cloud)
+
+Because **Power BI Publish-to-Web is disabled on the university student tenant** (and raw `.pbix` / warehouse data files are excluded via `.gitignore`), this repository includes an interactive Streamlit replica (`streamlit_app.py`) backed by an in-memory 2010–2012 star-schema dataset so reviewers can test all slicers, DAX `_Key Measures` (`Selected Metric`), and the `Monthly` / `Quarterly` bookmark toggle directly in the browser.
+
+- **Live demo:** [Launch Retail Executive Scorecard (Streamlit Community Cloud)](https://harshded-retail-executive-scorecard.streamlit.app)
+- **Run locally:**
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+*Data note:* The `Electronics` / `South` slice is calibrated to match the verified Power BI report snapshot above; all other slices across 2010–2012 are synthetic demo records structured identically to `ITEM_CCTR_MNTH_SLS` and its 8 lookup dimensions.
+
+---
+
 ## Repository structure
 
 ```text
@@ -135,7 +151,9 @@ These are report-view examples, not claims of causal impact or realized business
 │   └── gemini_notebook_upload_pack.md
 ├── .gitattributes
 ├── .gitignore
-└── README.md
+├── README.md
+├── requirements.txt
+└── streamlit_app.py
 ```
 
 ---
