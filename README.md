@@ -1,83 +1,169 @@
-# Retail Category, Product & Executive Scorecard — Power BI Suite
+# Retail Executive Scorecard | Power BI Analytics Suite
 
-> **Role & Project Context:** Academic Business Analytics & Data Visualization Project (MBA Business Analytics, Semester III) — **Group Leader & Lead Power BI Developer** (Harshad Malgonde).  
-> **Data Notice:** Built on a multi-year retail BI benchmark data warehouse (2010–2012, USD) with zero proprietary client data or PII.
+A three-page Power BI reporting suite for exploring retail performance across **category, product, supplier, region, and time**. The report combines operational detail with an executive quarterly scorecard, supported by a multi-dimensional retail data model and reusable DAX measures.
 
----
-
-## Overview
-
-A **3-page executive Power BI reporting suite** built on a multi-dimensional retail star schema (`ITEM_CCTR_MNTH_SLS` + 8 lookup dimensions) that connects **category & supplier profitability**, **dynamic product/regional time-series exploration**, and a **C-suite quarterly Management Scorecard** into one cohesive BI product.
-
-**Core Stack:** Power BI Desktop · Star-Schema Data Modeling · DAX (`DIVIDE`, `SWITCH`, `SELECTEDVALUE`) · Disconnected Parameter Tables · Bookmarks & Action Buttons · `advancedSlicerVisual`
-
-**Full 3-Page Visual Export (GitHub Inline Viewer):** [docs/Retail_Executive_Scorecard_Dashboard.pdf](docs/Retail_Executive_Scorecard_Dashboard.pdf)
+> **Project context:** MBA Business Analytics — Business Analytics & Data Visualization, Semester III  
+> **Role:** Group Leader & Lead Power BI Developer — Harshad Malgonde  
+> **Data:** Retail benchmark warehouse covering 2010–2012 (USD); no proprietary client data or personal information.
 
 ---
 
-## Business Problem
+## Dashboard at a glance
 
-Retail category managers and executives often juggle disconnected spreadsheets for supplier margins, product-line trends, and quarterly KPI reviews:
-- **Category & Supplier Visibility:** Needed a single view to compare subcategory revenue share against unit volume, total cost, and supplier-level profit margins.
-- **Flexible Granularity & KPI Exploration:** Product analysts needed to inspect Revenue, Profit, Profit %, Units Sold, and Total Cost across both **Monthly** and **Quarterly** horizons without cluttering the canvas with duplicate pages.
-- **Executive Quarterly Tracking:** Leadership needed a clean 3-year (2010–2012) scorecard tracking top-line revenue, bottom-line profit, margin %, and units sold side-by-side.
+| Report page | What it answers | Main interactions |
+|---|---|---|
+| **Category Performance** | Which subcategories and suppliers contribute revenue and profit, and how do their margins compare? | Category and region slicers; cross-filtering |
+| **Product Performance** | How do selected metrics vary by product subcategory and region over time? | Country, category, metric and product/region filters; monthly/quarterly bookmark toggle |
+| **Management Scorecard** | How are revenue, profit, profit margin and units sold trending quarter by quarter? | Year selection across 2010–2012 |
 
----
+**Core technologies:** Power BI Desktop · DAX · dimensional/star-schema modeling · disconnected parameter tables · `SWITCH` / `SELECTEDVALUE` · bookmarks · action buttons · `advancedSlicerVisual`
 
-## Scope & Data Summary
-
-- **Schema:** Retail warehouse model centered on `ITEM_CCTR_MNTH_SLS` linked to `LU_CATEGORY`, `LU_SUBCATEG`, `LU_SUPPLIER`, `LU_REGION`, `LU_COUNTRY`, `LU_MONTH`, `LU_QUARTER`, and `LU_YEAR`, plus dedicated `_Key Measures` and disconnected `Metric Selection` tables.
-- **Time Horizon:** 3 years (**2010–2012**, Monthly & Quarterly hierarchies).
-- **Verified Snapshot Example (Page 1 — South Region, Electronics Category):**
-  - Total Revenue: **$3,741,752.65** · Total Profit: **$653,980.01** · Profit Margin: **17.48%** · Units Sold: **12,939** · Total Cost: **$3,087,772.64**.
-  - Top subcategories: **Cameras** (`21.04%` share, `$787.2K` revenue, `17.67%` margin) and **Video Equipment** (`20.94%` share, `$783.4K` revenue, `18.04%` margin).
-  - Supplier margin spread: **ACS Innovations** (`17.67%` on `$787.2K`) vs. **ATF Electronics** (`15.97%` on `$242.3K`).
+**Full report export:** [View the 3-page dashboard PDF](docs/Retail_Executive_Scorecard_Dashboard.pdf)
 
 ---
 
-## Methodology & 3-Page Dashboard Architecture
+## Dashboard screenshots
 
-Full ER diagram and visual/bookmark breakdown: [docs/data_model_and_ux.md](docs/data_model_and_ux.md) · Standalone DAX library: [dax/retail_scorecard_measures.dax](dax/retail_scorecard_measures.dax)
+### 1. Category Performance
 
-1. **Page 1 — Category Performance (`7 visuals`):**
-   - Region & Category slicers driving Subcategory Performance and Supplier Analysis matrices (Revenue, Profit, Profit %, Units Sold, Total Cost), Monthly Revenue vs. Profit area chart, and Revenue Contribution by Subcategory horizontal bar chart.
-   <!-- Optional PNG once exported: ![Category Performance](assets/01_category_performance.png) -->
-2. **Page 2 — Product Performance (`45 visuals`, `2 Bookmarks` + `6 Action Buttons`):**
-   - Disconnected `Metric Selection` table powering `Selected Metric` (`SWITCH(SELECTEDVALUE(...))`) across Revenue, Product, and Regional stacked area charts.
-   - Interactive **`Monthly view` ↔ `Quarterly View`** bookmark toggle buttons switching all 3 analytical panels cleanly between monthly and quarterly grain.
-   <!-- Optional PNG once exported: ![Product Performance](assets/02_product_performance.png) -->
-3. **Page 3 — Management Scorecard (`6 visuals`):**
-   - Executive 2×2 quarterly trend grid tracking **Revenue**, **Profit**, **Profit (%)**, and **Units Sold** across Q1–Q4 (2010–2012) with an `advancedSlicerVisual` year selector.
-   <!-- Optional PNG once exported: ![Management Scorecard](assets/03_management_scorecard.png) -->
+The page combines a subcategory revenue-contribution bar chart, monthly revenue and profit trends, and two detail matrices for subcategory and supplier performance. Category and region slicers drive the view.
+
+![Category Performance dashboard](assets/Category%20Performance.png)
+
+*Illustrative selected view: Electronics category and South region.*
+
+### 2. Product Performance
+
+The page supports product and regional time-series exploration. A disconnected **Metric Selection** table drives the selected KPI, while bookmark controls switch the three analytical panels between monthly and quarterly views.
+
+![Product Performance dashboard](assets/Product%20Performance.png)
+
+*Illustrative selected view: USA, Books, Revenue; monthly view with selected subcategories and regions.*
+
+### 3. Management Scorecard
+
+The scorecard presents four quarterly trends — Revenue, Profit, Profit (%), and Units Sold — across 2010, 2011, and 2012, with a year selector.
+
+![Management Scorecard dashboard](assets/Management%20Scorecard.png)
+
+### 4. Data Model
+
+The report model contains a central monthly item/cost-centre sales table, lookup dimensions for category, subcategory, supplier, geography and time, plus dedicated measure and metric-selection helper tables. The wider model also contains supporting fact and summary tables.
+
+![Power BI data model schema](assets/Data%20Model%20Schema.png)
 
 ---
 
-## Repository Structure
+## Business problem
+
+Retail category teams and leadership need to connect supplier profitability, product-line performance, regional trends and quarterly KPIs without relying on disconnected spreadsheet views.
+
+This project addresses three reporting needs:
+
+- **Category and supplier visibility:** Compare subcategory revenue contribution with profit, margin, units sold and total cost, and inspect supplier-level performance.
+- **Flexible KPI and time-grain analysis:** Explore Revenue, Profit, Profit (%), Units Sold and Total Cost across monthly and quarterly views without creating separate report pages for each metric and time grain.
+- **Executive performance tracking:** Review revenue, profit, margin and unit-volume trends over a consistent three-year quarterly horizon.
+
+---
+
+## Data and model
+
+- **Reporting fact table:** `ITEM_CCTR_MNTH_SLS`
+- **Eight principal lookup dimensions:** `LU_CATEGORY`, `LU_SUBCATEG`, `LU_SUPPLIER`, `LU_REGION`, `LU_COUNTRY`, `LU_MONTH`, `LU_QUARTER` and `LU_YEAR`
+- **Helper tables:** `_Key Measures` and the disconnected `Metric Selection` table
+- **Time coverage:** 2010–2012, with monthly and quarterly analysis
+
+The wider Power BI model includes 30 tables, including `ORDER_FACT` and monthly/quarterly summary tables. The reporting pages are centered on `ITEM_CCTR_MNTH_SLS` and the dimensions listed above.
+
+For the model relationships, visual inventory and interaction design, see [Data Model & UX Blueprint](docs/data_model_and_ux.md).
+
+---
+
+## DAX and interaction design
+
+The `_Key Measures` table centralizes the report KPIs:
+
+| Measure | Definition |
+|---|---|
+| `Revenue` | Sum of `ITEM_CCTR_MNTH_SLS[Revenue]` |
+| `Profit` | Sum of `ITEM_CCTR_MNTH_SLS[Profit]` |
+| `Total Cost` | Revenue minus Profit |
+| `Profit(%)` | Profit divided by Revenue, using `DIVIDE` |
+| `Units sold` | Sum of `ITEM_CCTR_MNTH_SLS[Units sold]` |
+| `Selected Metric` | `SWITCH` measure controlled by the disconnected `Metric Selection` table |
+
+The dynamic measure uses `SELECTEDVALUE` to read the chosen metric and `SWITCH` to return the corresponding KPI. This lets the Product Performance page reuse the same analytical design for different measures.
+
+The Product Performance page also uses **Monthly view** and **Quarterly View** bookmarks with action buttons to switch the three analytical panels between time grains.
+
+See the [standalone DAX measure library](dax/retail_scorecard_measures.dax) for the measure definitions.
+
+---
+
+## Example business snapshot
+
+The following values are from the **Category Performance** page with **South** selected as the region and **Electronics** selected as the category:
+
+| KPI | Value |
+|---|---:|
+| Revenue | **$3,741,752.65** |
+| Profit | **$653,980.01** |
+| Profit margin | **17.48%** |
+| Units sold | **12,939** |
+| Total cost | **$3,087,772.64** |
+
+In this view, Cameras and Video Equipment contribute **21.04%** and **20.94%** of category revenue respectively. The supplier matrix also shows margin differences across suppliers, including ACS Innovations at **17.67%** and ATF Electronics at **15.97%**.
+
+These are report-view examples, not claims of causal impact or realized business outcomes.
+
+---
+
+## Repository structure
 
 ```text
 03-retail-executive-scorecard-powerbi/
+├── assets/
+│   ├── 01_category_performance.webp
+│   ├── 02_product_performance.webp
+│   ├── 03_management_scorecard.webp
+│   └── 04_data_model_schema.webp
 ├── dax/
-│   └── retail_scorecard_measures.dax              # Core KPIs + SWITCH() dynamic metric switcher
+│   └── retail_scorecard_measures.dax
 ├── docs/
-│   ├── Retail_Executive_Scorecard_Dashboard.pdf   # Clean 3-page visual PDF export
-│   ├── data_model_and_ux.md                       # Mermaid star schema, bookmark map & polish notes
-│   └── gemini_notebook_upload_pack.md             # Grounded interview/review upload pack
-├── .gitignore                                     # Excludes raw *.pbix & *.xlsx files
+│   ├── Retail_Executive_Scorecard_Dashboard.pdf
+│   ├── data_model_and_ux.md
+│   └── gemini_notebook_upload_pack.md
+├── .gitattributes
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Resume / CV & LinkedIn Bullets
+## Project documentation
 
-- **Retail Star-Schema BI Suite:** Designed a 3-page Power BI executive reporting suite (Category Performance, Product Performance, Management Scorecard) on an 8-dimension retail star schema tracking multi-year Revenue, Profit, Margin %, Cost, and Units Sold.
-- **Dynamic Self-Service UX:** Built a disconnected `Metric Selection` parameter table (`SWITCH`/`SELECTEDVALUE` DAX) paired with **`Monthly view` ↔ `Quarterly View`** bookmark toggle buttons across 6 stacked area charts, enabling seamless KPI and granularity switching.
-- **Commercial & Supplier Insights:** Surfaced subcategory revenue concentration (e.g., Cameras & Video Equipment driving `42%` of South Electronics revenue) and supplier margin variance (`15.97%`–`17.67%`) to support category and vendor negotiations.
+- [3-page dashboard PDF](docs/Retail_Executive_Scorecard_Dashboard.pdf)
+- [Data model, star schema and UX blueprint](docs/data_model_and_ux.md)
+- [DAX measures](dax/retail_scorecard_measures.dax)
+- [Gemini / NotebookLM upload pack](docs/gemini_notebook_upload_pack.md)
 
 ---
 
-## Limitations & Polish Notes
+## CV / portfolio highlights
 
-- **Raw `.pbix` Excluded:** The 10.4 MB `.pbix` is excluded via `.gitignore` (contains Power BI Service `Connections` GUIDs); export a clean `.pbit` template if sharing the live model structure.
-- **Minor Visual Polish Noted:** Before exporting standalone PNGs, widen the Page 3 chart title (`"Profit(%) by Year and Quar"` → `"Profit (%) by Year and Quarter"`) and abbreviate Page 2 monthly x-axis labels for crisper readability.
-- **Attribution:** **Harshad Malgonde** — Group Leader & Lead Power BI Developer (*Business Analytics & Data Visualization*, MBA Semester III).
+- Designed a **three-page Power BI reporting suite** covering category performance, product and regional analysis, and quarterly executive KPIs using a multi-dimensional retail data model.
+- Implemented a **dynamic KPI selector** using a disconnected parameter table with `SWITCH` and `SELECTEDVALUE`, alongside monthly/quarterly bookmark navigation.
+- Built category and supplier views to compare revenue contribution, profit, margin, units sold and total cost; the Electronics/South report view highlights subcategory concentration and supplier margin variation.
+
+---
+
+## Sharing notes and limitations
+
+- The raw `.pbix` file is excluded from the repository by `.gitignore`. The project documentation and PDF export provide a reviewable representation of the report without publishing the original Power BI file.
+- The screenshots in `assets/` are static exports and do not preserve slicer, bookmark or cross-filter interactions. Use the PDF for the complete page exports; use the Power BI report itself for interactive exploration where available.
+- The Product Performance and Management Scorecard screenshots show the report states captured in the supplied images. They should be interpreted as examples of the report layout and selected filters.
+
+---
+
+**Author:** Harshad Malgonde  
+**Project role:** Group Leader & Lead Power BI Developer
