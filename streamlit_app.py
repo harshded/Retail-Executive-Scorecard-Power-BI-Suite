@@ -719,6 +719,9 @@ def render_page_1_category_performance(warehouse: StarSchemaWarehouse) -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.caption(
+        "What this view shows: Filter by product category and region to see which subcategories drive revenue, how monthly sales and profit trend, and which suppliers deliver the highest margins."
+    )
 
     df = warehouse.semantic_view
     categories = sorted(warehouse.lu_category["CATEGORY_DESC"].tolist())
@@ -940,6 +943,9 @@ def render_page_2_product_performance(warehouse: StarSchemaWarehouse) -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.caption(
+        "What this view shows: Switch dynamically between Revenue, Profit, Margin %, Units Sold, and Total Cost—and toggle Monthly vs. Quarterly granularity—using a single DAX parameter pattern."
+    )
 
     df = warehouse.semantic_view
     countries = sorted(warehouse.lu_country["Country"].tolist())
@@ -1152,6 +1158,9 @@ def render_page_3_management_scorecard(warehouse: StarSchemaWarehouse) -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.caption(
+        "What this view shows: Tracks multi-year quarterly Revenue, Profit, Profit Margin %, and Units Sold side by side so leadership can spot seasonal peaks and margin dips across 2010–2012."
+    )
 
     years = sorted(warehouse.lu_year["Year"].tolist())
     selected_years = st.multiselect(
@@ -1275,6 +1284,9 @@ def render_page_4_schema_and_dax(warehouse: StarSchemaWarehouse) -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.caption(
+        "What this view shows: Documents the verified Power BI Electronics / South snapshot, the 9-table star schema connecting facts to lookup dimensions, and the exact DAX measure definitions."
+    )
 
     col_snap, col_schema = st.columns([1.05, 1.25])
 
@@ -1365,6 +1377,21 @@ def render_sidebar(warehouse: StarSchemaWarehouse) -> None:
 def main() -> None:
     warehouse = build_star_schema()
     render_sidebar(warehouse)
+
+    with st.expander("Quick Guide: How to Use This Scorecard & Key BI Concepts", expanded=False):
+        st.markdown(
+            """
+            **How to explore the 3-page Retail Scorecard:**
+            - **Tab 1 (Category Performance):** Filter by Category and Region to compare subcategory revenue share, monthly trends, and supplier profit margins. *(Electronics + South matches the verified Power BI snapshot exactly.)*
+            - **Tab 2 (Product Performance):** Pick any KPI (`Revenue`, `Profit`, `Profit(%)`, `Units sold`, `Total Cost`) and toggle between **Monthly** and **Quarterly** views—mirroring Power BI's `Selected Metric` DAX switcher and bookmarks.
+            - **Tab 3 (Management Scorecard):** Review 3-year quarterly trends (`2010–2012`) across Revenue, Profit, Margin %, and Units Sold.
+            - **Tab 4 (Star Schema & DAX):** Inspect the 9-table star schema and exact DAX `_Key Measures` code.
+
+            **Key BI concepts in plain English:**
+            - **Star Schema:** Links one central sales table (*Fact*) to clean lookup tables (*Dimensions* like Category, Supplier, Region, Calendar) for fast, accurate filtering.
+            - **Dynamic KPI Switcher (`SWITCH` + `SELECTEDVALUE`):** Lets one report page display 5 different KPIs on demand without duplicating charts.
+            """
+        )
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
